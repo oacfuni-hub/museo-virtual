@@ -97,6 +97,7 @@ button.main{background:#c8a45a;color:#1a1408;border-color:#c8a45a;font-weight:bo
 <h1>Del enclave<br>a la soberanía</h1><div class="rule"></div>
 <p>Del Canal y la Zona al 9 de enero, la intervención y la recuperación de la soberanía. 40 piezas en 5 salas.</p>
 <button class="main" id="go" disabled>Cargando…</button><div id="load"></div></div></div>
+<div id="tip" style="position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:4;background:rgba(23,15,12,.88);border:1px solid rgba(211,171,112,.45);color:#f2e8d5;font:13px system-ui,sans-serif;padding:9px 14px;max-width:90vw;text-align:center;transition:opacity .8s;display:none">Usa <b>Siguiente →</b>, <b>← Anterior</b> y <b>Salas</b> para recorrer el museo · toca una obra para leer su reseña</div>
 <div id="hud"><div class="t" id="hk"></div><div class="s" id="hn"></div><div class="u" id="hs"></div></div>
 <div id="salas"></div>
 <div id="bar"><div id="cnt">Recorrido</div><button id="aud" title="Lee en voz alta cada pieza al llegar">🔈 Audioguía</button><button id="prev">← Anterior</button><button id="next" class="main">Siguiente →</button></div>
@@ -765,7 +766,7 @@ const goBtn=document.getElementById('go'),intro=document.getElementById('intro')
 function setLoad(){ld.textContent='Cargando piezas '+loaded+' / '+items.length}
 function doneLoading(){goBtn.disabled=false;goBtn.textContent='Entrar al museo';ld.textContent=''}
 setLoad();
-goBtn.onclick=()=>{entered=true;intro.style.opacity=0;setTimeout(()=>intro.remove(),800)};
+goBtn.onclick=()=>{entered=true;{const tp=document.getElementById('tip');tp.style.display='block';setTimeout(()=>tp.style.opacity=0,7000);setTimeout(()=>tp.remove(),8000)}intro.style.opacity=0;setTimeout(()=>intro.remove(),800)};
 /* bucle */
 let last=performance.now();
 let firstDone=false;function frame(now){if(!entered&&firstDone){last=now;requestAnimationFrame(frame);return}firstDone=true;const raw=Math.min(.5,(now-last)/1000),dt=Math.min(.05,raw);last=now;
